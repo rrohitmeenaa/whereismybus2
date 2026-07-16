@@ -1,0 +1,2 @@
+import {getTheme,setTheme} from './storage.js';
+export function initTheme(){const apply=theme=>{document.body.classList.toggle('dark',theme==='dark');document.querySelectorAll('.theme-toggle i').forEach(i=>i.className=`fa-solid ${theme==='dark'?'fa-sun':'fa-moon'}`)};apply(getTheme());document.querySelectorAll('.theme-toggle').forEach(btn=>btn.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';setTheme(next);apply(next)}));}
